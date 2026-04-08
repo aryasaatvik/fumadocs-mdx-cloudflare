@@ -1,0 +1,56 @@
+{
+  "name": "fumadocs-mdx-cloudflare",
+  "version": "0.1.0",
+  "description": "Remote MDX rendering on Cloudflare Workers for fumadocs",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./source": {
+      "types": "./dist/source/index.d.ts",
+      "import": "./dist/source/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsdown && tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@fumadocs/mdx-remote": "^1.4.0",
+    "@cloudflare/worker-bundler": "^0.0.4",
+    "fumadocs-core": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "fumadocs-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@fumadocs/mdx-remote": "^1.4.6",
+    "@cloudflare/worker-bundler": "^0.0.4",
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "fumadocs-core": "^16.7.10",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tsdown": "^0.12.5",
+    "typescript": "^6.0.2"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aryasaatvik/fumadocs-mdx-cloudflare"
+  },
+  "keywords": [
+    "fumadocs",
+    "mdx",
+    "cloudflare",
+    "workers",
+    "remote-mdx",
+    "dynamic-worker"
+  ]
+}
