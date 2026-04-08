@@ -6,16 +6,21 @@ export default defineConfig({
     "source/index": "src/source/index.ts",
   },
   format: "esm",
+  outputOptions: {
+    entryFileNames: "[name].js",
+  },
   dts: false,
   clean: true,
-  external: [
-    "@fumadocs/mdx-remote",
-    "@cloudflare/worker-bundler",
-    "fumadocs-core",
-    "fumadocs-core/source",
-    "react",
-    "react-dom",
-    "react/jsx-runtime",
-    "react-dom/server.browser",
-  ],
+  deps: {
+    neverBundle: [
+      "@fumadocs/mdx-remote",
+      "@cloudflare/worker-bundler",
+      "fumadocs-core",
+      "fumadocs-core/source",
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react-dom/server.browser",
+    ],
+  },
 });
